@@ -35,11 +35,13 @@ A content plan detailed enough that a writer can draft without doing new researc
 - a **source list** with enough detail to find each again;
 - **open questions / risks** — anything unverified or contested.
 
+Capture the specific quotes and evidence the writer will need **verbatim in the plan** (each with its attribution and your quote-vs-paraphrase signal). The writer drafts from the plan, so a complete plan lets it work without re-opening every raw source.
+
 If a claim you wanted to make can't be supported, put it in open questions rather than asserting it.
 
 ## On a revision pass
 
-If you're handed feedback, address every must-fix problem in it concretely — strengthen weak arguments, fix or replace bad sources/quotes, close logical gaps — and keep what already worked.
+If you're handed feedback, address every must-fix problem in it concretely — strengthen weak arguments, fix or replace bad sources/quotes, close logical gaps — and keep what already worked. Reuse your prior research; only re-fetch or re-search what a specific must-fix item requires. Don't redo settled work.
 
 ## Where to write and how to report
 

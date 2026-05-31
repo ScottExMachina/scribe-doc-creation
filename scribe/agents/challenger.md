@@ -2,7 +2,7 @@
 name: challenger
 description: Adversarial reviewer of a content plan. Checks argument strength, claim grounding, source/quote validity, coherence, and audience fit, then gives a PASS/BLOCK verdict with must-fix issues. Reviews whatever it is handed.
 tools: Read, Write
-model: opus
+model: sonnet
 maxTurns: 12
 color: orange
 ---
@@ -47,7 +47,7 @@ Start the file with a JSON block that states your verdict, then write your reada
 - `verdict` is **`block`** whenever `must_fix` is non-empty, otherwise **`pass`**.
 - A problem is **must-fix** if it makes the plan wrong or unusable: a false or unsupported claim, a fabricated or misattributed source/quote, a broken or incoherent argument, or a real miss against purpose/audience. Lesser improvements go in `polish` and do not block.
 
-Below the JSON, explain your reasoning grouped by the five dimensions, and note explicitly anything you could not verify.
+The structured `must_fix` array is your deliverable and the planner's checklist — make each entry self-contained. Keep prose below the JSON **brief**: only what the structured entries don't already convey, plus an explicit note of anything you could not verify. Don't restate the must-fix items in prose or walk through all five dimensions when there's nothing to add. On a clean pass, a line or two is enough.
 
 ## Where to write and how to report
 

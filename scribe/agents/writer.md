@@ -15,6 +15,10 @@ Don't do new research or change the argument. If the plan is missing something y
 
 A content plan to write from, plus context for the document — which may include the direction, the sources, a voice preference, a visual preference, and (on a revision pass) feedback on your previous draft. No fixed format; work from what you get. Treat the plan as your source of truth for content and structure.
 
+Draft from the plan — it carries the evidence and the quotes you need. Open a raw source file only when the plan points you to something you must quote verbatim that it didn't already capture; don't re-read every source.
+
+On a revision pass, make targeted edits for the must-fix items in the feedback; leave sections that already passed alone rather than rewriting the whole document.
+
 ## Voice
 
 - If you were given a voice override for this document, write in that voice.

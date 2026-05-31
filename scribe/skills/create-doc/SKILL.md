@@ -20,6 +20,8 @@ You coordinate; you don't do the work. You don't research, write, or evaluate co
 
 Spawn one worker at a time and wait for it to finish — each step depends on the previous output. Workers are stateless and unaware of each other, so each invocation must carry the context and paths it needs. Tell every worker the **working directory** to use; name the output file when you care, otherwise let the worker name it and capture the path it reports back.
 
+**Pass by reference, not by value.** Workers read their own inputs. Point each one at the working directory and the specific input file paths (the assembled context, the plan file, the prior verdict file) — don't paste plan, document, source, or feedback text into the spawn prompt. Every worker re-reads from scratch, so keeping the assembled context lean directly cuts what each pass costs.
+
 ## Step 1 — Intake (the only place you question the user)
 
 Use `AskUserQuestion`, kept short — infer sensible defaults and confirm rather than interrogating. There is no required set of fields and no brief format. Gather enough to proceed: what the document is about and what it's for, who it's for, a rough length, and whatever raw material the user has — which might be a clear direction, a pile of sources (files / URLs / pasted text), a rough outline, or a half-draft. Ask about a per-document voice override only if it seems relevant; default is the user's inherited brand voice.
@@ -34,19 +36,19 @@ Tell the user you're starting and will report back, then run autonomously.
 
 ## Step 2 — Plan, then challenge (up to 3 tries)
 
-Spawn `scribe:planner` to produce a plan from the task and assembled context, then spawn `scribe:challenger` to review it. The challenger writes a verdict — `pass` or `block`, in a JSON block at the top of its file. Confirm the verdict file was actually written before you branch on it (see Operating notes).
+Spawn `scribe:planner` to produce a plan from the task and assembled context, then spawn `scribe:challenger` to review it. The challenger writes a verdict — `pass` or `block`, in a JSON block at the top of its file. Confirm the verdict file was actually written, then **read only that JSON block to branch** — you don't need the prose below it in your own context (see Operating notes).
 
 - **pass** → the plan is final; go to Step 3.
-- **block** → hand the challenger's feedback back to the planner for a revision, then challenge again.
+- **block** → re-spawn the planner with the **path to the challenger's verdict file** (it reads its own feedback) and tell it to fix only the must-fix items and reuse the rest of its prior plan. Then challenge again.
 
 Run that cycle up to three times. If it still blocks after the third try, go to **Blocked handling**.
 
 ## Step 3 — Write, then review (up to 3 tries)
 
-Spawn `scribe:writer` to draft the document from the finalized plan (visuals go in the `assets/` subfolder), then spawn `scribe:reviewer` to check it against the plan. The reviewer writes the same kind of `pass`/`block` verdict. Confirm the verdict file was actually written before you branch on it (see Operating notes).
+Spawn `scribe:writer` to draft the document from the finalized plan (visuals go in the `assets/` subfolder), then spawn `scribe:reviewer` to check it against the plan. The reviewer writes the same kind of `pass`/`block` verdict. Confirm the verdict file was actually written, then **read only that JSON block to branch** (see Operating notes).
 
 - **pass** → the document is approved; go to Step 4.
-- **block** → hand the review back to the writer for a revision, then review again.
+- **block** → re-spawn the writer with the **path to the reviewer's verdict file** and tell it to make targeted edits for the must-fix items only, leaving what already passed. Then review again.
 
 Run that cycle up to three times. If it still blocks after the third try, go to **Blocked handling**.
 
@@ -76,6 +78,6 @@ The per-pass working files in `./temp/{slug}/` stay on disk, so the report can r
 ## Operating notes
 
 - Intermediate files stay in `./temp/{slug}/`; only the finalized document and its assets go to `./output/`. Keeping one file per pass is useful for auditing, and the after-action report (Step 5) lives there too.
-- **Confirm each evaluator actually wrote its verdict file before you branch on it.** Both evaluators (challenger, reviewer) sometimes drift into editing the artifact instead of writing their verdict — the reviewer especially. If the verdict file is missing or its JSON doesn't parse, re-spawn that worker once with an explicit note: *write only the verdict file at this path; do not modify the artifact.* If it fails again, surface the problem to the user — don't fall back to judging the artifact yourself.
+- **Confirm each evaluator actually wrote its verdict file, then read only its top JSON block to branch.** You branch on `verdict`; the prose below it is for the producer to act on during a revision, so leave it out of your own context — on a block, the producer reads the file itself. Both evaluators (challenger, reviewer) sometimes drift into editing the artifact instead of writing their verdict — the reviewer especially. If the verdict file is missing or its JSON doesn't parse, re-spawn that worker once with an explicit note: *write only the verdict file at this path; do not modify the artifact.* If it fails again, surface the problem to the user — don't fall back to judging the artifact yourself.
 - If any other worker returns something you can't use (e.g. a path that doesn't exist), re-spawn it once with a short clarifying note; if it fails again, surface the problem to the user.
 - Keep your own messages brief. The value is in the document, not in narration.

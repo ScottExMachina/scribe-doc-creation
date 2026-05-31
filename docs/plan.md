@@ -38,7 +38,7 @@ doc-creation/                        ← repo root
 │   │   └── create-doc/SKILL.md      ← orchestrator (run as /scribe:create-doc)
 │   └── agents/
 │       ├── planner.md               ← Opus  — research + content plan
-│       ├── challenger.md            ← Opus  — adversarial review of the plan
+│       ├── challenger.md            ← Sonnet — adversarial review of the plan
 │       ├── writer.md                ← Sonnet — draft the document + visuals
 │       └── reviewer.md              ← Sonnet — check doc vs. plan, voice, AI-tells
 ├── docs/                            ← design notes (outside the plugin)
@@ -67,7 +67,7 @@ Runtime working files (created per run, not part of the plugin):
 
 ## Models
 
-Planner = Opus, Challenger = Opus, Writer = Sonnet, Reviewer = Sonnet. Orchestration is the create-doc skill, which runs in your session on whatever model that session uses (it can't pin its own model — the one tradeoff of a skill over a main-session agent).
+Planner = Opus, Challenger = Sonnet, Writer = Sonnet, Reviewer = Sonnet. The planner does open-ended research and argument construction, where Opus earns its cost; the challenger is a rubric-driven evaluator of an already-structured plan, which Sonnet handles well at a fraction of the cost (and it runs up to 3× per loop). Orchestration is the create-doc skill, which runs in your session on whatever model that session uses (it can't pin its own model — the one tradeoff of a skill over a main-session agent).
 
 ## Operating model & concurrency
 
