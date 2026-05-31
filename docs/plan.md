@@ -30,7 +30,9 @@ These emerged while building and are the spine of the implementation:
 ## Architecture
 
 ```
-doc-creation/                        ← repo root
+doc-creation/                        ← repo root (doubles as a marketplace)
+├── .claude-plugin/
+│   └── marketplace.json             ← marketplace manifest (lists the scribe plugin, source ./scribe)
 ├── scribe/                          ← the plugin (point --plugin-dir here)
 │   ├── .claude-plugin/
 │   │   └── plugin.json              ← manifest (name: scribe)
@@ -47,7 +49,7 @@ doc-creation/                        ← repo root
 └── README.md                        ← outside the plugin
 ```
 
-There is no `marketplace.json` — the plugin is loaded locally with `--plugin-dir`. `docs/` and `README.md` live at the repo root, outside the `scribe/` plugin directory, so they aren't shipped or loaded as part of the plugin.
+The repo root holds `.claude-plugin/marketplace.json`, a marketplace manifest that lists the `scribe` plugin (source `./scribe`). So the plugin can be installed as a managed, always-on plugin (`claude plugin marketplace add` then `claude plugin install scribe@scribe-marketplace`) or still loaded directly with `--plugin-dir` for local development. `docs/` and `README.md` live at the repo root, outside the `scribe/` plugin directory, so they aren't shipped or loaded as part of the plugin.
 
 Runtime working files (created per run, not part of the plugin):
 
