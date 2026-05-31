@@ -1,0 +1,66 @@
+---
+name: create-doc
+description: Create a polished document end to end — research it, plan it, draft it, and quality-check it through two review loops. Use when the user wants to produce a written document (brief, memo, report, article, explainer, one-pager) from a topic, notes, sources, or a rough draft.
+---
+
+# Create a document (Scribe pipeline)
+
+This skill runs the document-creation pipeline. You coordinate it from the main session: gather a little direction from the user, then run the whole chain **autonomously** — spawning the worker subagents, reading their outputs, running both quality loops, and delivering a finished document. After intake, return to the user only to deliver the result or when a loop blocks three times.
+
+You coordinate; you don't do the work. You don't research, write, or evaluate content — the workers do. Your responsibilities are: gather and assemble context, make sure each worker gets what it needs, tell each worker where to put its output, read what comes back, and decide what happens next. The workers are capable; give them the material and let them solve it.
+
+## The workers (spawned via the Agent tool)
+
+| Worker             | Does                                        | You hand it                                          |
+| :----------------- | :------------------------------------------ | :--------------------------------------------------- |
+| `scribe:planner`   | Research + content plan                     | the task + gathered context; where to write          |
+| `scribe:challenger`| Adversarial review of the plan (PASS/BLOCK) | the plan + context; where to write                    |
+| `scribe:writer`    | Draft the document + visuals                | the plan + context; where to write (doc + assets)     |
+| `scribe:reviewer`  | Review the doc (PASS/BLOCK)                  | the doc + plan + context; where to write              |
+
+Spawn one worker at a time and wait for it to finish — each step depends on the previous output. Workers are stateless and unaware of each other, so each invocation must carry the context and paths it needs. Tell every worker the **working directory** to use; name the output file when you care, otherwise let the worker name it and capture the path it reports back.
+
+## Step 1 — Intake (the only place you question the user)
+
+Use `AskUserQuestion`, kept short — infer sensible defaults and confirm rather than interrogating. There is no required set of fields and no brief format. Gather enough to proceed: what the document is about and what it's for, who it's for, a rough length, and whatever raw material the user has — which might be a clear direction, a pile of sources (files / URLs / pasted text), a rough outline, or a half-draft. Ask about a per-document voice override only if it seems relevant; default is the user's inherited brand voice.
+
+Then set up the workspace:
+
+1. Derive a lowercase, hyphenated **`{slug}`** from the topic. If `./.claude/tmp/{slug}/` exists, append `-v2`, `-v3`, etc.
+2. Create the working directory `./.claude/tmp/{slug}/` (with an `assets/` subfolder) and the output directory `./output/{slug}/`.
+3. **Assemble the context** the planner will need into the working directory, faithfully and in whatever form fits what you were given — paste the user's notes into a file, save or list the source URLs and file paths, capture the direction and any length/voice/visual preferences. Don't force it into a template; just make it so a fresh worker handed this directory has everything you have. Record where the final document should go (`./output/{slug}/{slug}.md`) for the finalize step.
+
+Tell the user you're starting and will report back, then run autonomously.
+
+## Step 2 — Plan, then challenge (up to 3 tries)
+
+Spawn `scribe:planner` to produce a plan from the task and assembled context, then spawn `scribe:challenger` to review it. The challenger writes a verdict — `pass` or `block`, in a JSON block at the top of its file.
+
+- **pass** → the plan is final; go to Step 3.
+- **block** → hand the challenger's feedback back to the planner for a revision, then challenge again.
+
+Run that cycle up to three times. If it still blocks after the third try, go to **Blocked handling**.
+
+## Step 3 — Write, then review (up to 3 tries)
+
+Spawn `scribe:writer` to draft the document from the finalized plan (visuals go in the `assets/` subfolder), then spawn `scribe:reviewer` to check it against the plan. The reviewer writes the same kind of `pass`/`block` verdict.
+
+- **pass** → the document is approved; go to Step 4.
+- **block** → hand the review back to the writer for a revision, then review again.
+
+Run that cycle up to three times. If it still blocks after the third try, go to **Blocked handling**.
+
+## Blocked handling (a loop hit 3 blocks)
+
+Stop the loop and use `AskUserQuestion`. Summarize the remaining must-fix issues from the latest verdict. Offer: **proceed** with the current version as final, **pause** so the user can edit the file manually and then resume, or **abort**. Act on their choice. Never silently ship a blocked version.
+
+## Step 4 — Finalize
+
+1. Place the approved document at `./output/{slug}/{slug}.md` and its referenced assets in `./output/{slug}/assets/`, so the relative `assets/...` links still resolve.
+2. Report to the user: the final path, a 2-3 sentence summary, how many passes each loop took, and any open `{{NEEDS-ASSET}}` markers or notable polish notes they should know about.
+
+## Operating notes
+
+- Intermediate files stay in `./.claude/tmp/{slug}/`; only the finalized document and its assets go to `./output/`. Keeping one file per pass is useful for auditing.
+- If a worker returns something you can't use (e.g. no findable verdict, or a path that doesn't exist), re-spawn it once with a short clarifying note; if it fails again, surface the problem to the user.
+- Keep your own messages brief. The value is in the document, not in narration.

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "scribe",
+  "displayName": "Scribe",
+  "version": "0.1.0",
+  "description": "Orchestrated document-creation pipeline. An autonomous orchestrator agent drives a Planner-Challenger and Writer-Reviewer chain to turn a topic and sources into a researched, argument-checked, humanized markdown document with linked visuals.",
+  "author": {
+    "name": "Scott Gardner",
+    "email": "scottexmachina@users.noreply.github.com"
+  },
+  "keywords": ["documents", "writing", "agents", "pipeline", "orchestration"]
+}
