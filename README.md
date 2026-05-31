@@ -98,5 +98,5 @@ There's no marketplace — this is meant to run locally via `--plugin-dir`. If y
 ## Not included yet
 
 - Rendering to `.docx`/`.pdf`/`.pptx` (output stays markdown; convert downstream).
-- Auto-generated rich visuals beyond Mermaid and tables.
+- A bundled renderer — visuals render with whatever diagramming/image skills your environment provides (the writer renders in whatever form fits: diagram-as-code, tables, or rendered images, never prose), so capability tracks your setup rather than shipping with the plugin.
 - Status-message hooks (the orchestrator reports inline instead).

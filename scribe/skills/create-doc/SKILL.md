@@ -34,7 +34,7 @@ Tell the user you're starting and will report back, then run autonomously.
 
 ## Step 2 — Plan, then challenge (up to 3 tries)
 
-Spawn `scribe:planner` to produce a plan from the task and assembled context, then spawn `scribe:challenger` to review it. The challenger writes a verdict — `pass` or `block`, in a JSON block at the top of its file.
+Spawn `scribe:planner` to produce a plan from the task and assembled context, then spawn `scribe:challenger` to review it. The challenger writes a verdict — `pass` or `block`, in a JSON block at the top of its file. Confirm the verdict file was actually written before you branch on it (see Operating notes).
 
 - **pass** → the plan is final; go to Step 3.
 - **block** → hand the challenger's feedback back to the planner for a revision, then challenge again.
@@ -43,7 +43,7 @@ Run that cycle up to three times. If it still blocks after the third try, go to 
 
 ## Step 3 — Write, then review (up to 3 tries)
 
-Spawn `scribe:writer` to draft the document from the finalized plan (visuals go in the `assets/` subfolder), then spawn `scribe:reviewer` to check it against the plan. The reviewer writes the same kind of `pass`/`block` verdict.
+Spawn `scribe:writer` to draft the document from the finalized plan (visuals go in the `assets/` subfolder), then spawn `scribe:reviewer` to check it against the plan. The reviewer writes the same kind of `pass`/`block` verdict. Confirm the verdict file was actually written before you branch on it (see Operating notes).
 
 - **pass** → the document is approved; go to Step 4.
 - **block** → hand the review back to the writer for a revision, then review again.
@@ -57,10 +57,12 @@ Stop the loop and use `AskUserQuestion`. Summarize the remaining must-fix issues
 ## Step 4 — Finalize
 
 1. Place the approved document at `./output/{slug}/{slug}.md` and its referenced assets in `./output/{slug}/assets/`, so the relative `assets/...` links still resolve.
-2. Report to the user: the final path, a 2-3 sentence summary, how many passes each loop took, and any open `{{NEEDS-ASSET}}` markers or notable polish notes they should know about.
+2. **Sweep for orphans and placeholders** (a backstop; the reviewer should already have caught these). Confirm every file in `./output/{slug}/assets/` is referenced by the document, and scan the document for open `{{NEEDS-ASSET}}` markers. An unreferenced asset is a bug — link it or remove it; don't ship a stray file.
+3. Report to the user: the final path, a 2-3 sentence summary, how many passes each loop took, and any open `{{NEEDS-ASSET}}` markers or notable polish notes they should know about.
 
 ## Operating notes
 
 - Intermediate files stay in `./.claude/tmp/{slug}/`; only the finalized document and its assets go to `./output/`. Keeping one file per pass is useful for auditing.
-- If a worker returns something you can't use (e.g. no findable verdict, or a path that doesn't exist), re-spawn it once with a short clarifying note; if it fails again, surface the problem to the user.
+- **Confirm each evaluator actually wrote its verdict file before you branch on it.** Both evaluators (challenger, reviewer) sometimes drift into editing the artifact instead of writing their verdict — the reviewer especially. If the verdict file is missing or its JSON doesn't parse, re-spawn that worker once with an explicit note: *write only the verdict file at this path; do not modify the artifact.* If it fails again, surface the problem to the user — don't fall back to judging the artifact yourself.
+- If any other worker returns something you can't use (e.g. a path that doesn't exist), re-spawn it once with a short clarifying note; if it fails again, surface the problem to the user.
 - Keep your own messages brief. The value is in the document, not in narration.

@@ -25,7 +25,7 @@ These emerged while building and are the spine of the implementation:
 - **Orchestrator owns paths; workers fall back to sensible defaults.** The orchestrator tells each worker the working directory and names files when it cares; otherwise a worker picks a clear name and states the path it used.
 - **One thin convention drives the loops.** The two evaluators begin their output with a self-describing JSON verdict block (`pass`/`block` plus must-fix issues). It's legible without a schema; the orchestrator branches on `verdict`. See [evaluation-and-loops.md](evaluation-and-loops.md).
 - **Inherit the environment; hardcode nothing.** Custom subagents load the user's memory hierarchy and registered skills. Brand voice, knowledge bases, humanization, and preferences come from whatever the running user has configured. The plugin ships generic prompts that defer to that context, so it works for any user — not just Scott's.
-- **Start simple.** MVP visuals are Mermaid + markdown tables + `{{NEEDS-ASSET}}` placeholders; richer rendering and format conversion are clean later adds.
+- **Visuals: generic capability, inherited taste.** The pipeline asks the writer to *render* the visuals the plan calls for — in whatever form fits (diagram-as-code like Mermaid, a markdown table, or a real rendered image via whatever skill the environment provides), never as prose. Markdown tables and Mermaid are always-available baselines; `{{NEEDS-ASSET}}` is the fallback when nothing can render. Format taste (preferred tools, palette) is inherited from the user's environment, not hardcoded — the plugin names no specific renderer. The planner emits a visual list; the writer accounts for every entry (inline / linked / placeholder); the reviewer reconciles that list against the document and the assets directory so nothing is orphaned or silently dropped. Format conversion to `.docx`/`.pdf`/`.pptx` stays a downstream add.
 
 ## Architecture
 
@@ -84,5 +84,5 @@ Planner = Opus, Challenger = Opus, Writer = Sonnet, Reviewer = Sonnet. Orchestra
 ## Open / deferred (not in MVP)
 
 - Rendering to `.docx`/`.pdf`/`.pptx` (output stays markdown; convert downstream).
-- Richer auto-generated visuals beyond Mermaid/tables.
+- Bundling a renderer in the plugin (kept environment-inherited by design — visuals render with whatever skills the running environment provides).
 - Optional `SubagentStop` handoff hooks for status messaging (the orchestrator reports inline).

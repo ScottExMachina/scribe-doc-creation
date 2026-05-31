@@ -30,7 +30,8 @@ A content plan detailed enough that a writer can draft without doing new researc
 - the single **takeaway** (the one thing the reader should remember);
 - **audience and purpose**;
 - the **through-line / thesis** the document argues;
-- a **section-by-section outline** — for each section: the points to make, the evidence/source behind each claim, and any **visual** that belongs there (what it should show and roughly what type);
+- a **section-by-section outline** — for each section: the points to make, the evidence/source behind each claim, and any **visual** that belongs there (point to the visual list below);
+- a **visual list** — a consolidated list of the visuals the document should include. For each: what it should show, a suggested format (a diagram, a table, a rendered image — whatever fits; defer to the user's visual preferences and what the writing environment supports, don't prescribe a fixed toolchain), and whether it's **required** or **nice-to-have**. This is the manifest the writer accounts for and the reviewer checks against, so make every entry explicit rather than scattering visuals only inside the prose;
 - a **source list** with enough detail to find each again;
 - **open questions / risks** — anything unverified or contested.
 
