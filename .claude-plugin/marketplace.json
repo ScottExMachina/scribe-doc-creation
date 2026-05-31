@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "scribe-marketplace",
+  "description": "Marketplace hosting the Scribe document-creation pipeline plugin.",
+  "owner": {
+    "name": "Scott Gardner",
+    "email": "scottexmachina@users.noreply.github.com"
+  },
+  "metadata": {
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "scribe",
+      "source": "./scribe",
+      "description": "Orchestrated document-creation pipeline. An autonomous orchestrator agent drives a Planner-Challenger and Writer-Reviewer chain to turn a topic and sources into a researched, argument-checked, humanized markdown document with linked visuals.",
+      "version": "0.1.0",
+      "category": "documents",
+      "tags": ["documents", "writing", "agents", "pipeline", "orchestration"]
+    }
+  ]
+}

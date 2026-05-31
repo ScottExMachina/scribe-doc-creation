@@ -61,13 +61,37 @@ Then run the skill — or just ask for a document and it triggers on its own:
 
 The skill asks a few questions, assembles context, and runs the pipeline to completion. To make it hands-off, start in a permissive mode (e.g. `acceptEdits`) so worker spawns and writes don't prompt; it still pauses for the intake questions and a 3-strike block.
 
-Validate the manifest any time:
+Validate the plugin manifest any time:
 
 ```bash
-claude plugin validate /Users/scott/doc-creation/scribe --strict
+claude plugin validate ./scribe --strict
 ```
 
-There's no marketplace — this is meant to run locally via `--plugin-dir`. If you later want it always-on across projects without the flag, or want to share it, add a `marketplace.json` and install it; that's the only thing you'd need to add.
+## Install via the marketplace
+
+This repo doubles as a Claude Code marketplace — `.claude-plugin/marketplace.json` at the root lists the `scribe` plugin (source `./scribe`). Installing it this way makes Scribe always-on across sessions, with no `--plugin-dir` flag.
+
+From a local clone (run from the repo root):
+
+```bash
+claude plugin marketplace add .
+claude plugin install scribe@scribe-marketplace
+```
+
+Or straight from GitHub:
+
+```bash
+claude plugin marketplace add ScottExMachina/scribe-doc-creation
+claude plugin install scribe@scribe-marketplace
+```
+
+`--plugin-dir` (above) stays the quickest path for local development — edits take effect on the next launch with nothing installed or cached. The marketplace is for running Scribe as a managed, always-on plugin.
+
+Validate the marketplace manifest any time:
+
+```bash
+claude plugin validate . --strict
+```
 
 ## Where files go
 
