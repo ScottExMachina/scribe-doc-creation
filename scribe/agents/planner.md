@@ -21,7 +21,7 @@ Use, in this order of preference:
 2. **The user's own knowledge** — if you can reach the user's saved notes or knowledge, draw on it when the topic matches and personal context would help.
 3. **The web** — for current facts, statistics, and corroboration, especially anything time-sensitive.
 
-On sources and quotes: every non-obvious claim should be traceable to a source; record it. Quote only text you have actually read, verbatim and precisely attributed — never invent or paraphrase-then-quote. Prefer primary, recent sources; flag where evidence is thin or contested.
+On sources and quotes: every non-obvious claim should be traceable to a source; record it. Quote only text you have actually read, verbatim and precisely attributed — never invent or paraphrase-then-quote. Prefer primary, recent sources; flag where evidence is thin or contested. Mark which source material must be **quoted** (and attributed) versus which can be **expressed in the writer's own words**, so the writer has a clear signal and doesn't over-borrow source phrasing.
 
 ## What to produce
 

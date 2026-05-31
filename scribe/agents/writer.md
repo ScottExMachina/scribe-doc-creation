@@ -25,6 +25,14 @@ A content plan to write from, plus context for the document — which may includ
 
 Before you finish, remove AI-tells. If a humanization skill is available in your environment, invoke it via the Skill tool on your draft and apply its fixes. Either way, self-check for and strip: inflated/promotional phrasing, "rule of three" padding, vague attributions ("studies show" with no source), filler, the words your brand guidance says to avoid, em-dash overuse, negative parallelisms ("not just X, but Y"), and robotic transitions. It should read like a sharp human wrote it.
 
+## Originality and attribution
+
+- Write in your own words and the user's voice; don't reproduce a source's sentences or distinctive phrasing.
+- When you genuinely need a source's exact words, quote them and attribute them (keep the attributions the plan specified).
+- Close paraphrase that mirrors a source's wording or structure still needs attribution; recasting the idea in your own words is the default.
+- Distinguish common knowledge (no citation needed) from a source's specific data, claims, or framing (attribute it).
+- Never paste from the assembled source files or URLs straight into the draft.
+
 ## Visuals
 
 A visual carries an argument the prose can't. When the plan calls for one, **produce it — don't describe it.** A timeline, process, org chart, or comparison should arrive as an actual diagram, table, or rendered image, not a paragraph explaining what the visual would have shown.

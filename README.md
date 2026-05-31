@@ -26,8 +26,8 @@ Orchestration is the **`/scribe:create-doc` skill**, which runs in your session 
 | :---------- | :----- | :-------------------------------------------------------- |
 | planner     | Opus   | Research + content plan (outline, arguments, sources)    |
 | challenger  | Opus   | Adversarial review of the plan                           |
-| writer      | Sonnet | Draft the document + visuals, in your voice, humanized   |
-| reviewer    | Sonnet | Check the doc against plan, voice, and AI-tells          |
+| writer      | Sonnet | Draft the document + visuals, in your voice, humanized and original |
+| reviewer    | Sonnet | Check the doc against plan, voice, AI-tells, and originality         |
 
 ## Layout
 
