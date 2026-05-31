@@ -72,12 +72,13 @@ There's no marketplace — this is meant to run locally via `--plugin-dir`. If y
 ## Where files go
 
 ```
-./.claude/tmp/{slug}/        ← working files (one file per pass; names are illustrative)
+./temp/{slug}/               ← working files (one file per pass; names are illustrative)
    (assembled context)       ← whatever was gathered at intake: notes, sources, direction
    {slug}-plan-*.md          ← planner output
    {slug}-feedback-*.md      ← challenger output (starts with a JSON verdict block)
    {slug}-doc-*.md           ← writer output
    {slug}-review-*.md        ← reviewer output (starts with a JSON verdict block)
+   scribe-after-action.md    ← troubleshooting report written when the run concludes
    assets/                   ← diagrams/visuals
 ./output/{slug}/
    {slug}.md                 ← final approved document

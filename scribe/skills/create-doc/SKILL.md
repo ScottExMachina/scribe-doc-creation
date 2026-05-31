@@ -26,8 +26,8 @@ Use `AskUserQuestion`, kept short — infer sensible defaults and confirm rather
 
 Then set up the workspace:
 
-1. Derive a lowercase, hyphenated **`{slug}`** from the topic. If `./.claude/tmp/{slug}/` exists, append `-v2`, `-v3`, etc.
-2. Create the working directory `./.claude/tmp/{slug}/` (with an `assets/` subfolder) and the output directory `./output/{slug}/`.
+1. Derive a lowercase, hyphenated **`{slug}`** from the topic. If `./temp/{slug}/` exists, append `-v2`, `-v3`, etc.
+2. Create the working directory `./temp/{slug}/` (with an `assets/` subfolder) and the output directory `./output/{slug}/`.
 3. **Assemble the context** the planner will need into the working directory, faithfully and in whatever form fits what you were given — paste the user's notes into a file, save or list the source URLs and file paths, capture the direction and any length/voice/visual preferences. Don't force it into a template; just make it so a fresh worker handed this directory has everything you have. Record where the final document should go (`./output/{slug}/{slug}.md`) for the finalize step.
 
 Tell the user you're starting and will report back, then run autonomously.
@@ -52,7 +52,7 @@ Run that cycle up to three times. If it still blocks after the third try, go to 
 
 ## Blocked handling (a loop hit 3 blocks)
 
-Stop the loop and use `AskUserQuestion`. Summarize the remaining must-fix issues from the latest verdict. Offer: **proceed** with the current version as final, **pause** so the user can edit the file manually and then resume, or **abort**. Act on their choice. Never silently ship a blocked version.
+Stop the loop and use `AskUserQuestion`. Summarize the remaining must-fix issues from the latest verdict. Offer: **proceed** with the current version as final, **pause** so the user can edit the file manually and then resume, or **abort**. Act on their choice. Never silently ship a blocked version. Whatever they choose (abort included), still write the Step 5 after-action report — a blocked or abandoned run is exactly when the troubleshooting trail matters most.
 
 ## Step 4 — Finalize
 
@@ -60,9 +60,22 @@ Stop the loop and use `AskUserQuestion`. Summarize the remaining must-fix issues
 2. **Sweep for orphans and placeholders** (a backstop; the reviewer should already have caught these). Confirm every file in `./output/{slug}/assets/` is referenced by the document, and scan the document for open `{{NEEDS-ASSET}}` markers. An unreferenced asset is a bug — link it or remove it; don't ship a stray file.
 3. Report to the user: the final path, a 2-3 sentence summary, how many passes each loop took, and any open `{{NEEDS-ASSET}}` markers or notable polish notes they should know about.
 
+## Step 5 — After-action report (always)
+
+After the run concludes — whether it finished cleanly, proceeded from a block, or was aborted — write a troubleshooting report to `./temp/{slug}/scribe-after-action.md`. This is the audit trail, not a polished deliverable; favor candor over tidiness and call out anything that went sideways. Cover:
+
+- **Outcome** — final document path (or "aborted / not shipped"), date, and word count vs. the requested target (flag if outside ±10%).
+- **Plan loop** — rounds taken, what the challenger blocked on each round, and how the planner resolved it.
+- **Write/review loop** — rounds taken, what the reviewer blocked on each round, and how the writer resolved it.
+- **Worker reliability** — any re-spawns, missing or unparseable verdict files, evaluators that drifted into editing, or paths that didn't resolve. This is the most useful section for troubleshooting; be specific about what failed and what fixed it.
+- **Visuals** — what the plan called for, what was rendered and in what format, and anything the finalize sweep caught (orphans, open `{{NEEDS-ASSET}}` markers).
+- **Open items** — remaining polish notes, placeholders, or risks worth knowing about.
+
+The per-pass working files in `./temp/{slug}/` stay on disk, so the report can reference them by name. Mention the report's path when you deliver the result.
+
 ## Operating notes
 
-- Intermediate files stay in `./.claude/tmp/{slug}/`; only the finalized document and its assets go to `./output/`. Keeping one file per pass is useful for auditing.
+- Intermediate files stay in `./temp/{slug}/`; only the finalized document and its assets go to `./output/`. Keeping one file per pass is useful for auditing, and the after-action report (Step 5) lives there too.
 - **Confirm each evaluator actually wrote its verdict file before you branch on it.** Both evaluators (challenger, reviewer) sometimes drift into editing the artifact instead of writing their verdict — the reviewer especially. If the verdict file is missing or its JSON doesn't parse, re-spawn that worker once with an explicit note: *write only the verdict file at this path; do not modify the artifact.* If it fails again, surface the problem to the user — don't fall back to judging the artifact yourself.
 - If any other worker returns something you can't use (e.g. a path that doesn't exist), re-spawn it once with a short clarifying note; if it fails again, surface the problem to the user.
 - Keep your own messages brief. The value is in the document, not in narration.

@@ -52,12 +52,13 @@ There is no `marketplace.json` — the plugin is loaded locally with `--plugin-d
 Runtime working files (created per run, not part of the plugin):
 
 ```
-./.claude/tmp/{slug}/        ← working files (one file per pass; names are illustrative)
+./temp/{slug}/               ← working files (one file per pass; names are illustrative)
    (assembled context)       ← whatever was gathered at intake
    {slug}-plan-*.md          ← planner output
    {slug}-feedback-*.md      ← challenger output (starts with a JSON verdict block)
    {slug}-doc-*.md           ← writer output
    {slug}-review-*.md        ← reviewer output (starts with a JSON verdict block)
+   scribe-after-action.md    ← troubleshooting report written when the run concludes
    assets/                   ← diagrams/visuals
 ./output/{slug}/
    {slug}.md                 ← final approved document
@@ -71,7 +72,7 @@ Planner = Opus, Challenger = Opus, Writer = Sonnet, Reviewer = Sonnet. Orchestra
 ## Operating model & concurrency
 
 - You invoke the skill in a session, and that session runs the pipeline. You can run other Claude Code sessions in the same folder at the same time — Claude Code allows concurrent sessions, each with its own context.
-- No collisions by design: the pipeline only writes under `./.claude/tmp/{slug}/` and `./output/{slug}/` (namespaced per document). For hard isolation you could launch in a git worktree, but it isn't needed.
+- No collisions by design: the pipeline only writes under `./temp/{slug}/` and `./output/{slug}/` (namespaced per document). For hard isolation you could launch in a git worktree, but it isn't needed.
 - For near hands-off runs, start the session in a permissive mode (`acceptEdits` or auto) so worker spawns and writes don't prompt; it still pauses for intake questions and a 3-strike block.
 
 ## Verification
